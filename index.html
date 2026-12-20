@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="sd" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090D18">
+<title>ويڪسورا يو سي اسٽور</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090D18;
+  --panel:#111A2B;
+  --panel2:#17243A;
+  --text:#F4F6FF;
+  --muted:#9BA9C0;
+  --purple:#8965FF;
+  --cyan:#28D9E8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Noto Sans Arabic',Arial,sans-serif;
+}
+header{
+  padding:18px 6%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid #ffffff12;
+  position:sticky;top:0;background:#090D18ed;z-index:5;
+  backdrop-filter:blur(15px);
+}
+.logo{font-size:21px;font-weight:800;color:white}
+.logo span{color:var(--cyan)}
+.menu{color:var(--muted);font-size:13px}
+.hero{
+  padding:65px 7% 55px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#5431a64d,transparent 65%);
+}
+.tag{
+  display:inline-block;border:1px solid #8965ff66;
+  color:#C8B8FF;padding:7px 17px;border-radius:30px;
+  font-size:12px;margin-bottom:18px;
+}
+h1{font-size:clamp(30px,7vw,53px);margin:8px 0;line-height:1.5}
+h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);font-size:15px;line-height:2}
+.primary{
+  display:inline-block;background:linear-gradient(110deg,#8965FF,#536DFF);
+  color:white;padding:13px 27px;border-radius:12px;
+  text-decoration:none;font-weight:700;margin-top:15px;
+}
+.container{max-width:1050px;margin:auto;padding:25px 18px 60px}
+.section-title{text-align:center;margin:35px 0 22px}
+.section-title h2{font-size:25px;margin:0 0 8px}
+.section-title p{color:var(--muted);font-size:13px}
+.packages{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.package{
+  background:linear-gradient(145deg,#18243A,#101726);
+  border:1px solid #ffffff16;border-radius:17px;padding:20px 12px;
+  text-align:center;cursor:pointer;transition:.2s;
+}
+.package:hover,.package.selected{
+  border-color:var(--cyan);transform:translateY(-3px);
+  box-shadow:0 0 22px #28d9e822;
+}
+.uc-icon{font-size:27px;margin-bottom:8px}
+.package h3{font-size:21px;margin:4px}
+.package p{color:var(--muted);font-size:12px;margin:5px}
+.price{color:var(--cyan);font-size:13px;font-weight:700;margin-top:10px}
+.form-card{
+  max-width:650px;margin:35px auto 0;background:var(--panel);
+  border:1px solid #ffffff16;border-radius:20px;padding:24px;
+}
+.form-card h2{text-align:center;font-size:23px;margin-top:0}
+.form-card>p{text-align:center;color:var(--muted);font-size:13px}
+label{display:block;margin:19px 0 8px;font-size:14px}
+input{
+  width:100%;padding:15px;border-radius:11px;
+  border:1px solid #ffffff20;background:#0A1220;
+  color:white;font-size:16px;outline:none;
+}
+input:focus{border-color:var(--cyan)}
+button{
+  width:100%;padding:15px;margin-top:20px;border:0;
+  border-radius:12px;background:linear-gradient(110deg,#8965FF,#536DFF);
+  color:white;font-family:inherit;font-size:16px;font-weight:700;
+  cursor:pointer;
+}
+.notice{
+  margin-top:15px;padding:12px;background:#17243A;
+  color:#AFC1D9;border-radius:10px;font-size:12px;line-height:2;
+}
+.steps{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:13px;margin-top:22px;
+}
+.step{
+  background:var(--panel);border:1px solid #ffffff12;
+  border-radius:14px;padding:17px 10px;text-align:center;
+}
+.step b{color:var(--cyan);font-size:22px}
+.step p{font-size:12px;color:var(--muted);line-height:1.8}
+footer{
+  text-align:center;border-top:1px solid #ffffff15;
+  padding:25px;color:var(--muted);font-size:12px;line-height:2.2;
+}
+@media(max-width:600px){
+ .packages{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr}
+ .hero{padding-top:45px}
+ .form-card{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">VEXORA <span>UC</span></div>
+ <div class="menu">گيمرز لاءِ خاص اسٽور</div>
+</header>
+
+<section class="hero">
+ <div class="tag">✦ پريميئم يو سي ٽاپ اپ اسٽور ✦</div>
+ <h1>پنهنجي گيم کي ڏيو<br><span>نئون انداز</span></h1>
+ <p>توهان جي PUBG Mobile لاءِ يو سي ٽاپ اپ<br>آسان، محفوظ ۽ ڀروسي جوڳو آرڊر سسٽم.</p>
+ <a class="primary" href="#packages">يو سي پيڪيج ڏسو ↓</a>
+</section>
+
+<main class="container">
+
+ <div class="section-title" id="packages">
+  <h2>يو سي پيڪيج چونڊيو</h2>
+  <p>پنهنجي پسند جو پيڪيج منتخب ڪريو</p>
+ </div>
+
+ <div class="packages">
+  <div class="package" data-uc="60">
+   <div class="uc-icon">💎</div>
+   <h3>60 UC</h3>
+   <p>ننڍو پيڪيج</p>
+   <div class="price">قيمت معلوم ڪريو</div>
+  </div>
+  <div class="package" data-uc="325">
+   <div class="uc-icon">💎</div>
+   <h3>325 UC</h3>
+   <p>خاص پيڪيج</p>
+   <div class="price">قيمت معلوم ڪريو</div>
+  </div>
+  <div class="package" data-uc="660">
+   <div class="uc-icon">💎</div>
+   <h3>660 UC</h3>
+   <p>مشهور پيڪيج</p>
+   <div class="price">قيمت معلوم ڪريو</div>
+  </div>
+  <div class="package" data-uc="1800">
+   <div class="uc-icon">💎</div>
+   <h3>1800 UC</h3>
+   <p>وڏو پيڪيج</p>
+   <div class="price">قيمت معلوم ڪريو</div>
+  </div>
+  <div class="package" data-uc="3850">
+   <div class="uc-icon">💎</div>
+   <h3>3850 UC</h3>
+   <p>ميگا پيڪيج</p>
+   <div class="price">قيمت معلوم ڪريو</div>
+  </div>
+  <div class="package" data-uc="8100">
+   <div class="uc-icon">💎</div>
+   <h3>8100 UC</h3>
+   <p>الٽرا پيڪيج</p>
+   <div class="price">قيمت معلوم ڪريو</div>
+  </div>
+ </div>
+
+ <section class="form-card">
+  <h2>پنهنجو آرڊر تيار ڪريو</h2>
+  <p>هيٺ پنهنجي گيم جي معلومات داخل ڪريو</p>
+
+  <form id="orderForm">
+   <label for="playerId">PUBG پليئر آءِ ڊي</label>
+   <input id="playerId" type="text" inputmode="numeric"
+    placeholder="پنهنجي پليئر آءِ ڊي لکو" required>
+
+   <label for="selectedUC">چونڊيل يو سي پيڪيج</label>
+   <input id="selectedUC" type="text"
+    placeholder="پهريان پيڪيج چونڊيو" readonly required>
+
+   <div class="notice">
+    ⚠️ پنهنجو PUBG پاسورڊ يا لاگ اِن ڪوڊ ڪنهن سان به شيئر نه ڪريو.
+   </div>
+
+   <button type="submit">آرڊر جاري رکو</button>
+  </form>
+  <div class="notice">
+   هن وقت آرڊر ۽ ادائيگي وارو سسٽم تيار نه آهي.
+   جلد ئي محفوظ ادائيگي ۽ آرڊر ٽريڪنگ شامل ڪئي ويندي.
+  </div>
+ </section>
+
+ <div class="section-title">
+  <h2>آرڊر ڪيئن ٿيندو؟</h2>
+  <p>آسان ٽن مرحلن ۾</p>
+ </div>
+
+ <div class="steps">
+  <div class="step">
+   <b>01</b>
+   <p>پنهنجي پليئر آءِ ڊي ۽ يو سي پيڪيج چونڊيو.</p>
+  </div>
+  <div class="step">
+   <b>02</b>
+   <p>ادائيگي ڪريو ۽ پنهنجي آرڊر جي تصديق ڪرايو.</p>
+  </div>
+  <div class="step">
+   <b>03</b>
+   <p>تصديق کان پوءِ يو سي توهان جي اڪائونٽ ۾ موڪلي ويندي.</p>
+  </div>
+ </div>
+</main>
+
+<footer>
+ <div class="logo">VEXORA <span>UC STORE</span></div>
+ توهان جي اعتماد جي حفاظت اسان جي ذميواري آهي.
+ <br>© 2026 VEXORA UC STORE
+</footer>
+
+<script>
+const packages=document.querySelectorAll(".package");
+const selected=document.getElementById("selectedUC");
+
+packages.forEach(card=>{
+ card.addEventListener("click",()=>{
+  packages.forEach(p=>p.classList.remove("selected"));
+  card.classList.add("selected");
+  selected.value=card.dataset.uc+" UC";
+ });
+});
+
+document.getElementById("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ alert("آرڊر سسٽم اڃا تيار نه آهي. مهرباني ڪري ٿورو انتظار ڪريو.");
+});
+</script>
+</body>
+</html>
