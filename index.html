@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090D18">
 <title>ويڪسورا يو سي اسٽور</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
 
@@ -88,6 +89,10 @@ button{
   color:white;font-family:inherit;font-size:16px;font-weight:700;
   cursor:pointer;
 }
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary-btn{
+  background:#17243A;border:1px solid #ffffff20;
+}
 .notice{
   margin-top:15px;padding:12px;background:#17243A;
   color:#AFC1D9;border-radius:10px;font-size:12px;line-height:2;
@@ -102,6 +107,28 @@ button{
 }
 .step b{color:var(--cyan);font-size:22px}
 .step p{font-size:12px;color:var(--muted);line-height:1.8}
+.auth-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin:18px 0;
+}
+.auth-tabs button{margin:0;padding:12px;font-size:14px}
+.auth-tabs button.active{outline:2px solid var(--cyan)}
+.auth-panel{display:none}
+.auth-panel.active{display:block}
+.status{
+  display:none;margin-top:15px;padding:13px;
+  border-radius:10px;background:#17243A;
+  color:#AFC1D9;font-size:13px;line-height:2;
+  overflow-wrap:anywhere;
+}
+.status.show{display:block}
+.user-box{
+  display:none;text-align:center;margin-top:18px;
+  padding:18px;background:#17243A;border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.user-box.show{display:block}
+.user-box p{color:var(--muted);font-size:13px}
 footer{
   text-align:center;border-top:1px solid #ffffff15;
   padding:25px;color:var(--muted);font-size:12px;line-height:2.2;
@@ -114,6 +141,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -129,6 +157,63 @@ footer{
 </section>
 
 <main class="container">
+
+ <section class="form-card" id="login">
+  <h2>اڪائونٽ ۾ داخل ٿيو</h2>
+  <p>ڪسٽمر ۽ ايڊمن لاءِ الڳ لاگ اِن</p>
+
+  <div class="auth-tabs">
+   <button type="button" id="customerTab" class="active">ڪسٽمر لاگ اِن</button>
+   <button type="button" id="adminTab" class="secondary-btn">ايڊمن لاگ اِن</button>
+  </div>
+
+  <div class="auth-panel active" id="customerPanel">
+   <form id="customerLoginForm">
+    <label for="customerEmail">اي ميل پتو</label>
+    <input id="customerEmail" type="email" placeholder="پنهنجو اي ميل لکو" required>
+
+    <label for="customerPassword">پاسورڊ</label>
+    <input id="customerPassword" type="password" placeholder="پاسورڊ لکو" required>
+
+    <button type="submit">لاگ اِن ٿيو</button>
+   </form>
+
+   <form id="customerRegisterForm">
+    <label for="registerEmail">نئين اڪائونٽ لاءِ اي ميل</label>
+    <input id="registerEmail" type="email" placeholder="پنهنجو اي ميل لکو" required>
+
+    <label for="registerPassword">نئون پاسورڊ</label>
+    <input id="registerPassword" type="password" minlength="6" placeholder="گهٽ ۾ گهٽ 6 اکر" required>
+
+    <button type="submit" class="secondary-btn">نئون اڪائونٽ ٺاهيو</button>
+   </form>
+
+   <button type="button" id="resetPassword" class="secondary-btn">پاسورڊ وسري ويو؟</button>
+  </div>
+
+  <div class="auth-panel" id="adminPanel">
+   <form id="adminLoginForm">
+    <label for="adminEmail">ايڊمن اي ميل</label>
+    <input id="adminEmail" type="email" placeholder="ايڊمن اي ميل لکو" required>
+
+    <label for="adminPassword">ايڊمن پاسورڊ</label>
+    <input id="adminPassword" type="password" placeholder="ايڊمن پاسورڊ لکو" required>
+
+    <button type="submit">ايڊمن لاگ اِن</button>
+   </form>
+   <div class="notice">
+    صرف تصديق ٿيل ايڊمن اڪائونٽ کي اجازت ملندي.
+   </div>
+  </div>
+
+  <div id="authStatus" class="status" aria-live="polite"></div>
+
+  <div id="userBox" class="user-box">
+   <b id="userTitle">اڪائونٽ فعال آهي</b>
+   <p id="userEmail"></p>
+   <button type="button" id="logoutButton" class="secondary-btn">لاگ آئوٽ</button>
+  </div>
+ </section>
 
  <div class="section-title" id="packages">
   <h2>يو سي پيڪيج چونڊيو</h2>
@@ -188,7 +273,7 @@ footer{
     placeholder="پهريان پيڪيج چونڊيو" readonly required>
 
    <div class="notice">
-    ⚠️ پنهنجو PUBG پاسورڊ يا لاگ اِن ڪوڊ ڪنهن سان به شيئر نه ڪريو.
+    پنهنجو PUBG پاسورڊ يا لاگ اِن ڪوڊ ڪنهن سان به شيئر نه ڪريو.
    </div>
 
    <button type="submit">آرڊر جاري رکو</button>
@@ -226,22 +311,229 @@ footer{
  <br>© 2026 VEXORA UC STORE
 </footer>
 
-<script>
-const packages=document.querySelectorAll(".package");
-const selected=document.getElementById("selectedUC");
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 
-packages.forEach(card=>{
- card.addEventListener("click",()=>{
-  packages.forEach(p=>p.classList.remove("selected"));
-  card.classList.add("selected");
-  selected.value=card.dataset.uc+" UC";
- });
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBl-KEBJ0GPErmjKe0VNfTUBA8vaXUHkyY",
+  authDomain: "vexora-uc-store.firebaseapp.com",
+  projectId: "vexora-uc-store",
+  storageBucket: "vexora-uc-store.firebasestorage.app",
+  messagingSenderId: "998045515922",
+  appId: "1:998045515922:web:74358d83d03bfe6f7ca64b",
+  measurementId: "G-WWXWDNX035"
+};
+
+const SERVER_URL = "https://vexora-uc-server-production.up.railway.app";
+
+const authStatus = document.getElementById("authStatus");
+const userBox = document.getElementById("userBox");
+const userTitle = document.getElementById("userTitle");
+const userEmail = document.getElementById("userEmail");
+
+function showStatus(message) {
+  authStatus.textContent = message;
+  authStatus.classList.add("show");
+}
+
+function clearStatus() {
+  authStatus.textContent = "";
+  authStatus.classList.remove("show");
+}
+
+let firebaseReady = false;
+
+try {
+  firebase.initializeApp(firebaseConfig);
+  firebaseReady = true;
+} catch (error) {
+  showStatus("فائر بيس سان رابطو قائم نه ٿي سگهيو.");
+}
+
+if (firebaseReady) {
+  const auth = firebase.auth();
+
+  // Customer login
+  document.getElementById("customerLoginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    const email = document.getElementById("customerEmail").value.trim();
+    const password = document.getElementById("customerPassword").value;
+
+    try {
+      await auth.signInWithEmailAndPassword(email, password);
+      showStatus("ڪسٽمر لاگ اِن ڪامياب ٿيو.");
+    } catch (error) {
+      showStatus(getAuthError(error));
+    }
+  });
+
+  // Customer registration
+  document.getElementById("customerRegisterForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    try {
+      await auth.createUserWithEmailAndPassword(email, password);
+      showStatus("نئون اڪائونٽ ڪاميابي سان ٺهي ويو.");
+    } catch (error) {
+      showStatus(getAuthError(error));
+    }
+  });
+
+  // Admin login: Firebase login + server-side UID verification
+  document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const button = e.submitter;
+
+    try {
+      button.disabled = true;
+      button.textContent = "تصديق جاري آهي...";
+
+      const credential = await auth.signInWithEmailAndPassword(email, password);
+      const token = await credential.user.getIdToken(true);
+
+      const response = await fetch(SERVER_URL + "/admin", {
+        method: "GET",
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.status !== "success") {
+        await auth.signOut();
+        throw new Error("admin-denied");
+      }
+
+      sessionStorage.setItem("vexoraAdminVerified", "true");
+      showStatus("ايڊمن جي تصديق ڪامياب ٿي وئي.");
+      userTitle.textContent = "ايڊمن لاگ اِن ڪامياب";
+    } catch (error) {
+      if (error.message === "admin-denied") {
+        showStatus("توهان کي ايڊمن جي اجازت حاصل ناهي.");
+      } else {
+        showStatus(getAuthError(error));
+      }
+    } finally {
+      button.disabled = false;
+      button.textContent = "ايڊمن لاگ اِن";
+    }
+  });
+
+  // Password reset
+  document.getElementById("resetPassword").addEventListener("click", async () => {
+    const email = document.getElementById("customerEmail").value.trim();
+
+    if (!email) {
+      showStatus("مهرباني ڪري پهريان پنهنجو اي ميل پتو لکو.");
+      return;
+    }
+
+    try {
+      await auth.sendPasswordResetEmail(email);
+      showStatus("پاسورڊ ري سيٽ ڪرڻ لاءِ اي ميل موڪلي وئي.");
+    } catch (error) {
+      showStatus(getAuthError(error));
+    }
+  });
+
+  // Logout
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    try {
+      await auth.signOut();
+      sessionStorage.removeItem("vexoraAdminVerified");
+      showStatus("توهان ڪاميابي سان لاگ آئوٽ ٿي ويا.");
+      userTitle.textContent = "اڪائونٽ فعال آهي";
+    } catch (error) {
+      showStatus("لاگ آئوٽ نه ٿي سگهيو.");
+    }
+  });
+
+  // Account display
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      userBox.classList.add("show");
+      userEmail.textContent = user.email || "";
+    } else {
+      userBox.classList.remove("show");
+      sessionStorage.removeItem("vexoraAdminVerified");
+    }
+  });
+}
+
+// Firebase error messages
+function getAuthError(error) {
+  const code = error.code || "";
+
+  const messages = {
+    "auth/invalid-email": "اي ميل پتو صحيح نه آهي.",
+    "auth/user-not-found": "هي اڪائونٽ موجود نه آهي.",
+    "auth/wrong-password": "پاسورڊ غلط آهي.",
+    "auth/invalid-credential": "اي ميل يا پاسورڊ غلط آهي.",
+    "auth/email-already-in-use": "هي اي ميل اڳ ۾ استعمال ٿيل آهي.",
+    "auth/weak-password": "پاسورڊ وڌيڪ مضبوط رکو.",
+    "auth/too-many-requests": "گهڻيون ڪوششون ٿيون آهن، ٿوري دير بعد ڪوشش ڪريو.",
+    "auth/network-request-failed": "انٽرنيٽ جو مسئلو آهي.",
+    "auth/operation-not-allowed": "هي سهولت فائر بيس ۾ فعال نه آهي."
+  };
+
+  return messages[code] || "لاگ اِن ۾ مسئلو پيش آيو. ٻيهر ڪوشش ڪريو.";
+}
+
+// Login tabs
+const customerTab = document.getElementById("customerTab");
+const adminTab = document.getElementById("adminTab");
+const customerPanel = document.getElementById("customerPanel");
+const adminPanel = document.getElementById("adminPanel");
+
+customerTab.addEventListener("click", () => {
+  customerTab.classList.add("active");
+  adminTab.classList.remove("active");
+  adminTab.classList.add("secondary-btn");
+  customerPanel.classList.add("active");
+  adminPanel.classList.remove("active");
+  clearStatus();
 });
 
-document.getElementById("orderForm").addEventListener("submit",e=>{
- e.preventDefault();
- alert("آرڊر سسٽم اڃا تيار نه آهي. مهرباني ڪري ٿورو انتظار ڪريو.");
+adminTab.addEventListener("click", () => {
+  adminTab.classList.add("active");
+  customerTab.classList.remove("active");
+  customerTab.classList.add("secondary-btn");
+  adminPanel.classList.add("active");
+  customerPanel.classList.remove("active");
+  clearStatus();
+});
+
+// UC package selection
+const packages = document.querySelectorAll(".package");
+const selected = document.getElementById("selectedUC");
+
+packages.forEach(card => {
+  card.addEventListener("click", () => {
+    packages.forEach(p => p.classList.remove("selected"));
+    card.classList.add("selected");
+    selected.value = card.dataset.uc + " UC";
+  });
+});
+
+// Order system is not connected yet
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  alert("آرڊر سسٽم اڃا تيار نه آهي. مهرباني ڪري ٿورو انتظار ڪريو.");
 });
 </script>
+
 </body>
 </html>
